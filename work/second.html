@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer / Designer Toggle</title>
+  <link rel="stylesheet" href="./css.css" />
+</head>
+<body>
+  <div class="toggle-container">
+    <span class="label dev-label active">Developer</span>
+    <div class="toggle-switch">
+      <div class="toggle-thumb">
+        <i class="icon">>_</i>
+      </div>
+    </div>
+    <span class="label des-label">Designer</span>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    $(document).ready(function () {
+  $(".toggle-switch").click(function () {
+    $(this).toggleClass("designer");
+
+    if ($(this).hasClass("designer")) {
+      $(".dev-label").removeClass("active");
+      $(".des-label").addClass("active");
+      $(".toggle-thumb .icon").html("✏️");
+    } else {
+      $(".dev-label").addClass("active");
+      $(".des-label").removeClass("active");
+      $(".toggle-thumb .icon").html(">_");
+    }
+  });
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy - Food Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d4a574 0%, #c19a6b 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .menu-icon span {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff0000;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        .phone {
+            color: #ff0000;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .account {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .cart {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0000;
+            color: #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn-confirm {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-confirm:hover {
+            background: #cc0000;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 80px 50px;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .location-icon {
+            color: #ff0000;
+            font-size: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .search-box {
+            display: flex;
+            background: #fff;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 18px 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 18px 35px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #cc0000;
+        }
+
+        .hero-images {
+            position: relative;
+            height: 500px;
+        }
+
+        .food-circle {
+            position: absolute;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .circle-1 {
+            width: 150px;
+            height: 150px;
+            top: 0;
+            left: 50px;
+            z-index: 3;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 350px;
+            height: 350px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            animation-delay: 0.5s;
+        }
+
+        .circle-3 {
+            width: 180px;
+            height: 180px;
+            bottom: 50px;
+            right: 50px;
+            z-index: 3;
+            animation-delay: 1s;
+        }
+
+        .food-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 50px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .category-card {
+            flex: 1;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .category-content {
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-icon {
+            color: #ff0000;
+            font-size: 1.5rem;
+        }
+
+        .arrow {
+            color: #ff0000;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #ffe0e0;
+            color: #ff0000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: #ff0000;
+            color: #fff;
+        }
+
+        /* Privacy Popup */
+        .privacy-popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 350px;
+            z-index: 1000;
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .popup-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            text-decoration: none;
+        }
+
+        .popup-text {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .see-more {
+            color: #ff0000;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .see-more:hover {
+            text-decoration: underline;
+        }
+
+        /* Hide popup with checkbox */
+        #close-popup {
+            display: none;
+        }
+
+        #close-popup:checked ~ .privacy-popup {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                margin: 0 auto;
+            }
+
+            .search-box {
+                margin: 0 auto;
+            }
+
+            .hero-images {
+                height: 400px;
+            }
+
+            .categories {
+                flex-direction: column;
+            }
+
+            .nav-buttons {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-images {
+                height: 300px;
+            }
+
+            .circle-1 {
+                width: 100px;
+                height: 100px;
+                left: 20px;
+            }
+
+            .circle-2 {
+                width: 250px;
+                height: 250px;
+            }
+
+            .circle-3 {
+                width: 120px;
+                height: 120px;
+                right: 20px;
+            }
+
+            .categories {
+                padding: 20px;
+            }
+
+            .privacy-popup {
+                bottom: 15px;
+                right: 15px;
+                left: 15px;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+            .header-right {
+                gap: 10px;
+            }
+
+            .btn-confirm {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="close-popup">
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-menu">
+                <div class="menu-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="logo">yummy.</div>
+            </div>
+            
+            <nav>
+                <a href="#" class="active">Find Food</a>
+                <a href="#">Catagories</a>
+                <a href="#">Restaurant</a>
+                <a href="#">About Us</a>
+                <span class="phone">● +88012345678</span>
+            </nav>
+
+            <div class="header-right">
+                <div class="account">Account ▼</div>
+                <div class="cart">
+                    <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 2L7 7H3L5 17H19L21 7H17L15 2H9Z" stroke-width="2"/>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </div>
+                <a href="#" class="btn-confirm">Confirm Order</a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="location">
+                    <span class="location-icon">📍</span>
+                    <span>Washington</span>
+                </div>
+                <h1>Discover Restaurants that deliver near you</h1>
+                <form class="search-box">
+                    <input type="text" placeholder="Enter delivery address">
+                    <button type="submit">✓ Ok</button>
+                </form>
+            </div>
+
+            <div class="hero-images">
+                <div class="food-circle circle-1">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop" alt="Pizza">
+                </div>
+                <div class="food-circle circle-2">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=800&fit=crop" alt="Burger">
+                </div>
+                <div class="food-circle circle-3">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop" alt="Salad">
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories">
+            <a href="#food" class="category-card">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&h=400&fit=crop" alt="Food" class="category-image">
+                <div class="category-content">
+                    <div class="category-title">
+                        <span class="category-icon">🍽️</span>
+                        Food
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="#pizza" class="category-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop" alt="Pizza" class="category-image">
+                <div class="category-content">
+                    <div class="category-title">
+                        <span class="category-icon">🍕</span>
+                        Pizza
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="#healthy" class="category-card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop" alt="Healthy" class="category-image">
+                <div class="category-content">
+                    <div class="category-title">
+                        <span class="category-icon">🥗</span>
+                        Healthy
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <div class="nav-buttons">
+                <a href="#prev" class="nav-btn">‹</a>
+                <a href="#next" class="nav-btn">›</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Privacy Popup -->
+    <div class="privacy-popup">
+        <div class="popup-header">
+            <div class="popup-title">
+                <span style="color: #ff0000; font-size: 1.5rem;">🍪</span>
+                What about privecy policy?
+            </div>
+            <label for="close-popup" class="close-btn">×</label>
+        </div>
+        <p class="popup-text">
+            is simply dummy text of the printing and typeset ting industry. Lorem Ipsum has.
+        </p>
+        <a href="#privacy" class="see-more">See more</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+.navbar-brand img {
+  height: 40px;
+}
+.nav-link {
+  color: #2e2e2e !important;
+  font-weight: 500;
+}
+.nav-link:hover {
+  color: #000 !important;
+}
+
+.search-btn {
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.search-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.carousel-inner{
+    display: flex;
+    width: auto;
+    height: 400px;
+    background-color: navy;
+}
